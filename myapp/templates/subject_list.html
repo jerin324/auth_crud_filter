@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+table {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+tr:nth-child(even){background-color: #f2f2f2;}
+
+tr:hover {background-color: #ddd;}
+
+th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #04AA6D;
+  color: white;
+}
+</style>
+</head>
+<body>
+
+<h1>CSE Dept.</h1>
+<table>
+  <tr>
+    <th>SL</th>
+    <th>Subject Name</th>
+    <th>Description</th>
+    <th>Dept. Type</th>
+  </tr>
+  
+  {% for i in cse_data %}
+    <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{i.subject_name}}</td>
+    <td>{{i.description}}</td>
+    <td>{{i.dept_type}}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h1>EEE Dept.</h1>
+<table>
+  <tr>
+    <th>SL</th>
+    <th>Subject Name</th>
+    <th>Description</th>
+    <th>Dept. Type</th>
+  </tr>
+  
+  {% for i in eee_data %}
+    <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{i.subject_name}}</td>
+    <td>{{i.description}}</td>
+    <td>{{i.dept_type}}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+
+<h1>Civil Dept.</h1>
+<table>
+  <tr>
+    <th>SL</th>
+    <th>Subject Name</th>
+    <th>Description</th>
+    <th>Dept. Type</th>
+  </tr>
+  
+  {% for i in civil_data %}
+    <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{i.subject_name}}</td>
+    <td>{{i.description}}</td>
+    <td>{{i.dept_type}}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<form method="GET">
+     <label for="Dept.">Dept.</label>
+        <select id="country" name="dept_type">
+            <option value="">--Select Dept.--</option>
+            <option value="cse" {% if request.GET.dept_type == 'cse' %}selected{% endif %}>CSE</option>
+            <option value="eee" {% if request.GET.dept_type == 'eee' %}selected{% endif %}>EEE</option>
+            <option value="civil" {% if request.GET.dept_type == 'civil' %}selected{% endif %}>Civil</option>
+        </select>
+        <button type="submit">Filter</button>
+        <a href="{% url 'subject_list' %}">Clear</a>
+</form>
+
+<h1>All Dept.</h1>
+<table>
+  <tr>
+    <th>SL</th>
+    <th>Subject Name</th>
+    <th>Description</th>
+    <th>Dept. Type</th>
+  </tr>
+  
+  {% for i in dept_type %}
+    <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{i.subject_name}}</td>
+    <td>{{i.description}}</td>
+    <td>{{i.dept_type}}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+</body>
+</html>
+
+
